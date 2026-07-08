@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gago Control Panel</title>
+    <link rel="stylesheet" href="control.css" />
+  </head>
+  <body>
+    <main class="control-shell">
+      <header class="control-header">
+        <div>
+          <p class="kicker">Gago Operator</p>
+          <h1>لوحة التحكم</h1>
+        </div>
+        <div class="header-actions">
+          <a href="overlay.html?debug=1" target="_blank" rel="noreferrer">فتح OBS</a>
+          <a href="index.html" target="_blank" rel="noreferrer">الاستوديو</a>
+        </div>
+      </header>
+
+      <section class="status-strip" aria-label="حالة النظام">
+        <div>
+          <span>Overlay</span>
+          <strong id="overlayStatus">بانتظار الاتصال</strong>
+        </div>
+        <div>
+          <span>Streamer.bot</span>
+          <strong id="streamerStatus">غير مفحوص</strong>
+        </div>
+        <div>
+          <span>المزاج</span>
+          <strong id="currentMood">واثق</strong>
+        </div>
+        <div>
+          <span>آخر رد</span>
+          <strong id="lastMessage">جاهز</strong>
+        </div>
+      </section>
+
+      <section class="control-grid">
+        <section class="panel">
+          <div class="panel-title">
+            <h2>المزاج</h2>
+            <button id="reconnectOverlay" type="button">إعادة اتصال</button>
+          </div>
+          <div class="button-grid two" id="moodButtons"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>إعدادات العرض</h2>
+            <button id="checkStreamer" type="button">فحص Streamer.bot</button>
+          </div>
+          <div class="switch-list">
+            <label>
+              <input id="voiceToggle" type="checkbox" />
+              صوت Gago
+            </label>
+            <label class="select-field">
+              الصوت السعودي
+              <select id="voiceSelect"></select>
+            </label>
+            <label>
+              <input id="autoReplyToggle" type="checkbox" checked />
+              رد تلقائي
+            </label>
+            <label>
+              <input id="aiToggle" type="checkbox" />
+              ردود OpenAI الذكية
+            </label>
+            <label>
+              <input id="approvalToggle" type="checkbox" checked />
+              موافقة قبل OBS
+            </label>
+            <label>
+              <input id="bubbleToggle" type="checkbox" checked />
+              فقاعة الرد
+            </label>
+            <label>
+              <input id="avatarToggle" type="checkbox" checked />
+              إظهار الشخصية
+            </label>
+          </div>
+        </section>
+
+        <section class="panel wide">
+          <div class="panel-title">
+            <h2>اختبار الجمهور</h2>
+            <button id="clearOverlay" type="button">مسح الشاشة</button>
+          </div>
+          <div class="quick-actions" id="quickActions"></div>
+          <div class="command-actions" id="commandActions"></div>
+          <form class="message-form" id="audienceForm">
+            <input id="authorInput" type="text" value="مشاهد تجريبي" maxlength="40" />
+            <input id="messageInput" type="text" placeholder="اكتب رسالة جمهور لاختبار رد Gago" maxlength="180" />
+            <button type="submit">إرسال</button>
+          </form>
+        </section>
+
+        <section class="panel wide">
+          <div class="panel-title">
+            <h2>كلام مباشر من Gago</h2>
+            <button id="sendGreeting" type="button">جملة افتتاح</button>
+          </div>
+          <form class="message-form" id="sayForm">
+            <input id="sayInput" type="text" placeholder="اكتب جملة يقولها Gago مباشرة" maxlength="220" />
+            <button type="submit">تشغيل</button>
+          </form>
+        </section>
+
+        <section class="panel wide">
+          <div class="panel-title">
+            <h2>الردود المقترحة</h2>
+            <button id="checkOpenAI" type="button">فحص OpenAI</button>
+          </div>
+          <div class="ai-status" id="aiStatus">OpenAI غير مفحوص</div>
+          <div class="proposal-list" id="proposalList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>الإحصائيات</h2>
+            <button id="applyStats" type="button">تطبيق</button>
+          </div>
+          <div class="stat-fields">
+            <label>
+              الجمهور
+              <input id="audienceInput" type="number" min="0" max="999999" />
+            </label>
+            <label>
+              الطاقة
+              <input id="energyInput" type="number" min="0" max="100" />
+            </label>
+            <label>
+              الثقة
+              <input id="trustInput" type="number" min="0" max="100" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>روابط البث</h2>
+            <button id="copyOverlayUrl" type="button">نسخ الرابط</button>
+          </div>
+          <div class="link-box" id="overlayUrl">http://127.0.0.1:8000/overlay.html</div>
+          <div class="link-box">http://127.0.0.1:8000/control.html</div>
+        </section>
+      </section>
+
+      <section class="event-log" aria-label="سجل الأوامر">
+        <div class="panel-title">
+          <h2>السجل</h2>
+          <button id="clearLog" type="button">تنظيف</button>
+        </div>
+        <ol id="eventLog"></ol>
+      </section>
+    </main>
+
+    <script src="gago-core.js"></script>
+    <script src="control.js"></script>
+  </body>
+</html>

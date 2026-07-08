@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gago Live Avatar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="studio-shell">
+      <section class="stage-panel" aria-label="مشهد Gago">
+        <div class="stream-topbar">
+          <div>
+            <p class="kicker">Gago Live</p>
+            <h1>Gago</h1>
+          </div>
+          <div class="live-pill" aria-label="مباشر">
+            <span></span>
+            LIVE
+          </div>
+        </div>
+
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="halo halo-a"></div>
+          <div class="halo halo-b"></div>
+          <img
+            src="assets/gago-avatar.png"
+            alt="Gago، شاب افتراضي رجولي بسماعة بث وسترة داكنة"
+            class="avatar-image"
+            id="avatarImage"
+          />
+          <div class="voice-ring" id="voiceRing" aria-hidden="true"></div>
+        </div>
+
+        <div class="expression-strip" aria-label="حالة الشخصية">
+          <button class="mood-button active" data-mood="confident" title="واثق">
+            واثق
+          </button>
+          <button class="mood-button" data-mood="hype" title="حماسي">
+            حماسي
+          </button>
+          <button class="mood-button" data-mood="calm" title="هادئ">
+            هادئ
+          </button>
+          <button class="mood-button" data-mood="challenge" title="تحدي">
+            تحدي
+          </button>
+        </div>
+
+        <div class="status-grid" aria-label="إحصائيات البث">
+          <div>
+            <span>الجمهور</span>
+            <strong id="audienceCount">128</strong>
+          </div>
+          <div>
+            <span>الطاقة</span>
+            <strong id="energyScore">82%</strong>
+          </div>
+          <div>
+            <span>الثقة</span>
+            <strong id="trustScore">91%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="interaction-panel" aria-label="تفاعل الجمهور">
+        <div class="panel-header">
+          <div>
+            <p class="kicker">Audience Room</p>
+            <h2>رسائل الجمهور</h2>
+          </div>
+          <button class="icon-button" id="voiceToggle" type="button" title="تشغيل الصوت" aria-pressed="false">
+            <span class="icon-speaker" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="bot-status disconnected" id="streamerStatus">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="streamerStatusText">Streamer.bot غير متصل</span>
+          <button id="streamerReconnect" type="button">إعادة الاتصال</button>
+        </div>
+
+        <div class="quick-actions" aria-label="ردود سريعة">
+          <button data-message="رحب بالجمهور يا Gago">ترحيب</button>
+          <button data-message="اعطنا تحدي قوي اليوم">تحدي</button>
+          <button data-message="ما هي شخصيتك يا Gago؟">الشخصية</button>
+          <button data-message="قل نكتة خفيفة للجمهور">مزحة</button>
+          <button data-message="انصح شخص يريد يبدأ بث">نصيحة</button>
+        </div>
+
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+        <form class="composer" id="composer">
+          <input
+            id="messageInput"
+            name="message"
+            type="text"
+            autocomplete="off"
+            placeholder="رسالة الجمهور"
+            maxlength="180"
+          />
+          <button type="submit" title="إرسال">
+            إرسال
+          </button>
+        </form>
+      </section>
+
+      <aside class="persona-panel" aria-label="بطاقة الشخصية">
+        <div class="persona-block">
+          <p class="kicker">Persona</p>
+          <h2>شاب رجولي، حاضر، سريع الرد</h2>
+          <p>
+            Gago يتكلم بثقة وهدوء، يحترم الجمهور، يرفع الحماس، ويحول كل رسالة
+            إلى لحظة تفاعل قصيرة.
+          </p>
+        </div>
+
+        <div class="trait-list">
+          <div>
+            <span>النبرة</span>
+            <strong>واثقة ودافئة</strong>
+          </div>
+          <div>
+            <span>الأسلوب</span>
+            <strong>مباشر مع خفة</strong>
+          </div>
+          <div>
+            <span>الحدود</span>
+            <strong>احترام بلا تنمر</strong>
+          </div>
+        </div>
+
+        <div class="memory-box">
+          <div class="memory-title">آخر إشارات الجمهور</div>
+          <ul id="memoryList"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
